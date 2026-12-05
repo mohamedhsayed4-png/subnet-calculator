@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة الشبكات المرئية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>حاسبة الشبكات المرئية</h1>
+        <p>حساب بيانات الشبكة وخريطة البتات وتقسيم الشبكات الفرعية</p>
+      </div>
+      <div id="ipTypeBadge" class="ip-type-badge badge-private">Private IP</div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">إعدادات الشبكة</div>
+      <div class="input-grid">
+        <div class="field">
+          <label for="ipInput">عنوان IP</label>
+          <input type="text" id="ipInput" value="192.168.1.10" placeholder="192.168.1.1" />
+          <div id="ipError" class="error-msg"></div>
+        </div>
+
+        <div class="field">
+          <label for="cidrSelect">CIDR</label>
+          <select id="cidrSelect"></select>
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="field">
+          <label for="maskSelect">Subnet Mask</label>
+          <select id="maskSelect"></select>
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="field">
+          <label for="cidrSlider">شريط التعديل: <strong id="sliderVal">/24</strong></label>
+          <input type="range" id="cidrSlider" min="0" max="32" value="24" />
+          <div class="error-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">النتائج</div>
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">خريطة الـ 32 بت</div>
+      <div class="legend">
+        <span><i class="dot dot-net"></i> Network</span>
+        <span><i class="dot dot-subnet"></i> Subnet</span>
+        <span><i class="dot dot-host"></i> Host</span>
+      </div>
+      <div class="octets-grid" id="octetsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="splitter-top">
+        <div class="card-title" style="margin-bottom: 0;">تقسيم الشبكة</div>
+        <div class="field" style="min-width: 240px;">
+          <select id="splitSelect"></select>
+        </div>
+      </div>
+      <div class="splitter-bar" id="splitterBar"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Network ID</th>
+              <th>Usable Host Range</th>
+              <th>Broadcast Address</th>
+              <th>Usable Hosts</th>
+            </tr>
+          </thead>
+          <tbody id="subnetsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
